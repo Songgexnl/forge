@@ -23,3 +23,7 @@ Thumbs.db
 .idea/
 .vscode/
 .trae/
+
+# Demo build artifacts (the script in demo/ is committed; outputs are not)
+demo/_workspace/
+demo/*.cast
