@@ -29,8 +29,8 @@ dependencies = []
 forge = "forge.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/forge-ai/forge"
-Repository = "https://github.com/forge-ai/forge"
+Homepage = "https://github.com/Songgexnl/forge"
+Repository = "https://github.com/Songgexnl/forge"
 
 [tool.setuptools]
 include-package-data = true

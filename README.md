@@ -49,7 +49,7 @@ Browse all: `forge list` / `forge search <keyword>`.
 
 ```bash
 # 1. Install the CLI (zero third-party deps for the CLI itself)
-git clone https://github.com/forge-ai/forge.git
+git clone https://github.com/Songgexnl/forge.git
 cd forge
 pip install -e .
 
