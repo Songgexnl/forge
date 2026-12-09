@@ -106,12 +106,17 @@ class BasePlayer:
         self.emit(color + text + RESET + "\n", 0.03)
 
     def type_cmd(self, cmd: str, cps: float = 26.0) -> None:
-        """Print a green prompt then type the command char-by-char."""
-        self.emit(GREEN + "❯ " + RESET, 0.0)
+        """Print a green prompt then type the command char-by-char.
+
+        Color is set once before typing and reset once after, so the terminal's
+        column accounting stays exact (per-char SGR toggles drift the cursor
+        in some renderers like agg).
+        """
+        self.emit(GREEN + "❯ " + CYAN, 0.0)
         step = 1.0 / cps
         for ch in cmd:
-            self.emit(CYAN + ch + RESET, step)
-        self.emit("\n", 0.12)
+            self.emit(ch, step)
+        self.emit(RESET + "\n", 0.12)
 
     def out(self, text: str, line_delay: float = 0.014) -> None:
         """Print captured command output line-by-line with a small delay."""
@@ -184,7 +189,7 @@ class TerminalPlayer(BasePlayer):
 class CastPlayer(BasePlayer):
     """Writes an asciinema v2 .cast file (NDJSON)."""
 
-    def __init__(self, path: Path, speed=1.0, width=100, height=30):
+    def __init__(self, path: Path, speed=1.0, width=150, height=30):
         super().__init__(speed)
         self.path = path
         self.width = width
@@ -192,6 +197,10 @@ class CastPlayer(BasePlayer):
         self._events: list[str] = []
 
     def emit(self, text: str, delay: float = 0.0) -> None:
+        # Normalize line endings to CRLF. A bare LF moves the cursor down
+        # without resetting the column in agg's terminal emulator; without a
+        # preceding CR every line keeps drifting right and wraps early.
+        text = text.replace("\r\n", "\n").replace("\n", "\r\n")
         scaled = delay / max(self.speed, 1e-6)
         if text:
             self._events.append(json.dumps([round(self.t, 4), "o", text]))
@@ -304,7 +313,7 @@ def build_demo(p: BasePlayer, workspace: Path) -> None:
     p.pause(0.2)
 
     # ---- Scene 1: what skills are available ----------------------------
-    p.run(FORGE, display="forge list", cwd=workspace, shorten=workspace)
+    p.run(FORGE + ["list"], display="forge list", cwd=workspace, shorten=workspace)
     p.pause(0.7)
 
     # ---- Scene 2: install the skill into the agent's skills dir --------
@@ -398,6 +407,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Forge animated demo recorder")
     ap.add_argument("--cast", type=Path, help="write an asciinema .cast file")
     ap.add_argument("--speed", type=float, default=1.0, help="playback speed multiplier")
+    ap.add_argument("--cols", type=int, default=150, help="terminal width for the .cast file")
     args = ap.parse_args()
 
     # sanity: forge must be runnable
@@ -427,7 +437,7 @@ def main() -> None:
     children: list[BasePlayer] = [TerminalPlayer(speed=args.speed)]
     if args.cast:
         args.cast.parent.mkdir(parents=True, exist_ok=True)
-        children.append(CastPlayer(args.cast, speed=args.speed))
+        children.append(CastPlayer(args.cast, speed=args.speed, width=args.cols))
     player = TeePlayer(children)
 
     try:

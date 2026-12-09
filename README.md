@@ -15,6 +15,10 @@ TTS/ASR pipelines, deploy models and profile inference.
 
 </div>
 
+<p align="center">
+  <img src="demo/forge.gif" alt="Forge demo — install a skill, give a one-sentence prompt, get a verified ONNX quantization (cosine 0.99996, 74% smaller)" width="900">
+</p>
+
 ---
 
 ## Why Forge
