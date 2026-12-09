@@ -407,6 +407,19 @@ def main() -> None:
         print("Forge CLI not found. Run: pip install -e .  (from the repo root)", file=sys.stderr)
         sys.exit(2)
 
+    # sanity: skill runtime deps (the demo runs real quantization)
+    try:
+        import numpy  # noqa: F401
+        import onnx  # noqa: F401
+        import onnxruntime  # noqa: F401
+    except ImportError as exc:
+        print(
+            f"Missing dependency: {getattr(exc, 'name', exc)}. "
+            "Install with: pip install onnx onnxruntime numpy",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
     workspace = REPO / "demo" / "_workspace"
     shutil.rmtree(workspace, ignore_errors=True)
     workspace.mkdir(parents=True)
