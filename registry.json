@@ -1,0 +1,47 @@
+{
+  "version": "1",
+  "skills": [
+    {
+      "name": "onnx-export-verify",
+      "description": "Export a PyTorch model to ONNX and verify numerical correctness against the original model.",
+      "tags": ["onnx", "export", "pytorch", "verification", "deployment"],
+      "version": "0.1.0",
+      "path": "skills/onnx-export-verify"
+    },
+    {
+      "name": "onnx-quantize",
+      "description": "Quantize an ONNX model (dynamic/static) and compare accuracy & size against the baseline.",
+      "tags": ["onnx", "quantization", "optimization", "int8", "inference"],
+      "version": "0.1.0",
+      "path": "skills/onnx-quantize"
+    },
+    {
+      "name": "tts-pipeline",
+      "description": "Build a text-to-speech inference pipeline (frontend + acoustic model + vocoder) with ONNX Runtime.",
+      "tags": ["tts", "speech", "audio", "onnx", "pipeline", "vocoder"],
+      "version": "0.1.0",
+      "path": "skills/tts-pipeline"
+    },
+    {
+      "name": "asr-pipeline",
+      "description": "Build an automatic speech recognition inference pipeline (features + encoder + decoder) with ONNX Runtime.",
+      "tags": ["asr", "speech", "audio", "onnx", "pipeline", "transcription"],
+      "version": "0.1.0",
+      "path": "skills/asr-pipeline"
+    },
+    {
+      "name": "local-model-deploy",
+      "description": "Generate a production-ready local model service (FastAPI + ONNX Runtime) with batching, health checks and a Dockerfile.",
+      "tags": ["deployment", "fastapi", "onnx", "serving", "docker", "inference"],
+      "version": "0.1.0",
+      "path": "skills/local-model-deploy"
+    },
+    {
+      "name": "inference-profiler",
+      "description": "Profile ONNX Runtime inference to find operator-level bottlenecks and tune threads / IO binding.",
+      "tags": ["profiling", "performance", "onnx", "optimization", "inference"],
+      "version": "0.1.0",
+      "path": "skills/inference-profiler"
+    }
+  ]
+}
