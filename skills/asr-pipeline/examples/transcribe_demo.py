@@ -10,7 +10,19 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+# Probe several locations for the sibling scripts/ folder so this file runs
+# whether the skill folder structure is preserved (repo / downloaded skill) or
+# files are flattened into one directory (some agent runtimes copy scripts to an
+# isolated temp folder). Standalone entry points are documented in SKILL.md.
+for _forge_sp in (
+    Path(__file__).resolve().parents[1] / "scripts",
+    Path(__file__).resolve().parent / "scripts",
+    Path(__file__).resolve().parent,
+    Path.cwd() / "scripts",
+    Path.cwd(),
+):
+    if _forge_sp.is_dir():
+        sys.path.insert(0, str(_forge_sp))
 
 from transcribe import ASRPipeline
 
